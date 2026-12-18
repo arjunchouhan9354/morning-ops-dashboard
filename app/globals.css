@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border: #e2e8f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #090d16;
+    --foreground: #e2e8f0;
+    --surface: #111827;
+    --surface-muted: #1e293b;
+    --border: #263244;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+:where(a:any-link, button, input, select):focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.sr-status {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Responsive & accessible data table container */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  scrollbar-gutter: stable;
+  container-type: inline-size;
+}
+
+.ops-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.ops-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--surface-muted);
+}
+
+.ops-table tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.ops-table tbody tr:hover th[scope="row"],
+.ops-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--surface-muted) 60%, var(--surface));
+}
+
+.ops-table th:has(> button) {
+  padding: 0;
+}
+
+.ops-table th > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding-inline: 0.75rem;
+  padding-block: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+@container (width < 640px) {
+  .ops-table-responsive,
+  .ops-table-responsive thead,
+  .ops-table-responsive tbody,
+  .ops-table-responsive tr,
+  .ops-table-responsive th,
+  .ops-table-responsive td {
+    display: block;
+  }
+
+  .ops-table-responsive thead {
+    display: none;
+  }
+
+  .ops-table-responsive tbody tr {
+    margin-block-end: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .ops-table-responsive tbody th[scope="row"] {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--surface-muted);
+    border-block-end: 1px solid var(--border);
+  }
+
+  .ops-table-responsive tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: end;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .ops-table-responsive tbody td:last-child {
+    border-block-end: 0;
+  }
+
+  .ops-table-responsive tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    text-align: start;
+    opacity: 0.75;
+  }
+}
