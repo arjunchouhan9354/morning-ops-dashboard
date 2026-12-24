@@ -2,6 +2,8 @@
 
 A Next.js (App Router + TypeScript) operations dashboard built to turn 30 days of imperfect service telemetry (`data/service-usage.json`) into an actionable morning health check.
 
+**Live demo:** https://service-usage-dashboard-z3oj.vercel.app/
+
 ## Run in One Command
 
 ```bash
